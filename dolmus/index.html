@@ -146,7 +146,7 @@ function setupStreet(){
  if(MODELS.treex)for(let i=0;i<10;i++){const s=i%2?1:-1,m=propH('treex',3.1,false);m.rotation.y=R(0,TAU);m.position.set(s*7.6,0,12-Math.floor(i/2)*44-(s>0?22:0));scene.add(m);deco.push(m)}}
 
 /* ---------- vehicles (the player's Meshy dolmuş, taxi and bus; small CC0 cars as extra traffic) ---------- */
-const CUSTOM={taxi:{key:'taxix',width:2.2,front:Math.PI/2},bus:{key:'busx',width:2.3,front:-Math.PI/2},dolmus:{key:'dolmusx',width:DW,front:-Math.PI/2}};
+const CUSTOM={taxi:{key:'taxix',width:2.2,front:-Math.PI/2},bus:{key:'busx',width:2.3,front:Math.PI/2},dolmus:{key:'dolmusx',width:DW,front:-Math.PI/2}};
 function vehicle(kind){const cu=CUSTOM[kind]&&MODELS[CUSTOM[kind].key]?CUSTOM[kind]:null,src=cu?MODELS[cu.key]:MODELS[kind];
  const g=src.scene.clone(),w=new THREE.Group();g.traverse(m=>{if(m.isMesh){m.castShadow=true;if(cu&&m.material.map)m.material.map.anisotropy=MAXANI}});w.add(g);
  if(cu){if(!src.dims)src.dims=new THREE.Box3().setFromObject(src.scene).getSize(new THREE.Vector3());g.scale.setScalar(cu.width/Math.min(src.dims.x,src.dims.z));g.rotation.y=cu.front}
